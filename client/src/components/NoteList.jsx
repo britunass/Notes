@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import './mobile.css';
 import { useNotesLogic } from '../hooks/useNotesLogic';
 import { Notification } from './Notification';
 import { NoteStats } from './NoteStats';
@@ -31,6 +32,10 @@ export function NoteList() {
     setNoteShared
   } = useNotesLogic();
 
+  const [listOpen, setListOpen] = useState(false); // мобильная панель списка
+  const pickNote = (...a) => { selectNote(...a); setListOpen(false); };
+  const createNote = () => { startCreate(); setListOpen(false); };
+
   const permission = selectedNote?.permission || 'owner';
   const readOnly = permission === 'read';
   const isOwner = permission === 'owner';
@@ -51,12 +56,13 @@ export function NoteList() {
   const isArchived = selectedNote ? selectedNote.isArchived : false;
 
   return (
-    <div style={{ maxWidth: '1100px', margin: '30px auto', padding: '0 20px', fontFamily: 'sans-serif', position: 'relative' }}>
+    <div className="nl-root" style={{ maxWidth: '1100px', margin: '30px auto', padding: '0 20px', fontFamily: 'sans-serif', position: 'relative' }}>
       <Notification text={notification.text} isError={notification.isError} />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '40px', alignItems: 'start' }}>
+      <div className="nl-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '40px', alignItems: 'start' }}>
         
         <div>
+          <div className="nl-top">
           <NoteStats
             total={notes.length}
             active={notes.filter(n => !n.isArchived).length}
@@ -82,8 +88,19 @@ export function NoteList() {
             onTogglePerson={filter.togglePerson}
             onClearPeople={filter.clearPeople}
           />
+          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <button className="nl-tab" onClick={() => setListOpen(true)}>
+            Заметки ({filter.filteredNotes.length})
+          </button>
+          <div className={'nl-backdrop' + (listOpen ? ' open' : '')} onClick={() => setListOpen(false)} />
+
+          <div className={'nl-list' + (listOpen ? ' open' : '')}>
+          <div className="nl-list-head">
+            <span>Заметки</span>
+            <button onClick={() => setListOpen(false)} aria-label="Свернуть">✕</button>
+          </div>
+          <div className="nl-cards" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {filter.filteredNotes.length === 0 ? (
               <p style={{ fontSize: '13px', color: '#888' }}>
                 {filter.showOnlyArchived ? 'Архивированных заметок нет' : 'Заметки не найдены'}
@@ -94,17 +111,18 @@ export function NoteList() {
                   key={note.id}
                   note={note}
                   isSelected={note.id === selectedNoteId && !isCreatingNew}
-                  onSelect={selectNote}
+                  onSelect={pickNote}
                 />
               ))
             )}
           </div>
+          </div>
         </div>
 
         <div>
-          <div style={{ height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginBottom: '15px' }}>
+          <div className="nl-newbtn" style={{ height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginBottom: '15px' }}>
             <button
-              onClick={startCreate}
+              onClick={createNote}
               style={{
                 background: 'none',
                 border: 'none',
@@ -121,11 +139,11 @@ export function NoteList() {
             </button>
           </div>
 
-          <div style={{ height: '30px', marginBottom: '15px' }} />
+          <div className="nl-spacer" style={{ height: '30px', marginBottom: '15px' }} />
 
           {(selectedNote || isCreatingNew) ? (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 180px', gap: '20px', alignItems: 'start' }}>
-              <div>
+            <div className="nl-edit" style={{ display: 'grid', gridTemplateColumns: '1fr 180px', gap: '20px', alignItems: 'start' }}>
+              <div className="nl-editcol">
                 {isSharedNote && (
                   <NotePresence online={live.online} typingUsers={live.typingUsers} />
                 )}
@@ -140,7 +158,7 @@ export function NoteList() {
                 />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div className="nl-actions" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <NoteActions
                   isArchived={isArchived}
                   isCreatingNew={isCreatingNew}
@@ -164,7 +182,7 @@ export function NoteList() {
             </div>
           ) : (
             <div style={{ color: '#aaa', textAlign: 'center', marginTop: '60px', fontSize: '14px' }}>
-               Выберите заметку слева или нажмите «+ Новая заметка»
+               Выберите заметку (кнопка слева) или нажмите «+ Новая заметка»
             </div>
           )}
         </div>

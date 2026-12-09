@@ -1,0 +1,49 @@
+/* client/src/components/mobile.css — на десктопе ничего не меняет */
+.nl-tab, .nl-list-head, .nl-backdrop { display: none; }
+
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .nl-root { padding: 0 12px !important; margin: 14px auto !important; box-sizing: border-box; max-width: 100% !important; }
+  .nl-root * { box-sizing: border-box; }
+  .nl-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+
+  .nl-top > div:first-child { justify-content: center !important; }
+  .nl-top > div:nth-child(2) { height: auto !important; flex-wrap: wrap; row-gap: 8px; }
+  .nl-top select { max-width: 120px !important; }
+
+  .nl-tab {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    z-index: 30; padding: 14px 6px; border: none; cursor: pointer;
+    border-radius: 0 10px 10px 0; background: #0066cc; color: #fff;
+    font-size: 13px; font-weight: bold;
+    writing-mode: vertical-rl; box-shadow: 2px 2px 8px rgba(0,0,0,.3);
+  }
+  .nl-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 39;
+    background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .nl-backdrop.open { opacity: 1; pointer-events: auto; }
+  .nl-list {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
+    width: min(88vw, 380px); padding: 12px; overflow-y: auto; overflow-x: hidden;
+    background: Canvas; color: CanvasText; box-shadow: 4px 0 16px rgba(0,0,0,.35);
+    transform: translateX(-105%); transition: transform .25s ease;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nl-list.open { transform: translateX(0); }
+  .nl-list-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: bold; }
+  .nl-list-head button { border: none; background: none; font-size: 22px; cursor: pointer; color: inherit; }
+  .nl-cards > * { width: 100% !important; max-width: 100% !important; }
+
+  .nl-newbtn { justify-content: center !important; }
+  .nl-spacer { display: none; }
+  .nl-edit { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+  .nl-editcol > * { width: 100% !important; max-width: 420px !important; min-width: 0 !important; margin-left: auto; margin-right: auto; }
+  .nl-actions { max-width: 420px; margin: 0 auto; width: 100%; }
+  .nl-actions > div:first-child {
+    flex-direction: row !important; flex-wrap: wrap; justify-content: center;
+    gap: 8px !important; min-width: 0 !important;
+  }
+  .nl-actions > div:first-child button { flex: 1 1 40%; padding: 10px 8px !important; }
+}
