@@ -42,8 +42,8 @@ export function NoteList() {
   const isSharedNote = !!selectedNote && (!isOwner || !!selectedNote.isShared);
 
   const onTitle = (v) => { form.setTitle(v); live.sendEdit({ title: v }); live.sendTyping(); };
-  const onContent = (v) => { form.setContent(v); live.sendEdit({ content: v }); live.sendTyping(); };
-  const onTags = (v) => { form.setTags(v); live.sendEdit({ tags: v }); live.sendTyping(); };
+  const onContent = (v) => { form.setContent(v); live.sendEdit({ content: v }); live.sendTyping();};
+  const onTags = (v) => { form.setTags(v); live.sendEdit({ tags: v }); live.sendTyping();};
 
   if (isLoading) {
     return (

@@ -64,11 +64,11 @@ export function useNotesLogic() {
   const live = useNoteSocket(
     notesState.isCreatingNew ? null : notesState.selectedNoteId,
     {
-      onRemoteEdit: (patch) => {
+      /*onRemoteEdit: (patch) => {
         if (patch.title !== undefined) form.setTitle(patch.title);
         if (patch.content !== undefined) form.setContent(patch.content);
         if (patch.tags !== undefined) form.setTags(patch.tags);
-      },
+      },*/
       onConnection: notify,
       onJoined: (note) => {
         if (note.id !== notesState.selectedNoteId) return;
