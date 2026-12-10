@@ -24,6 +24,7 @@ services:
       NODE_ENV: production
       DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
       JWT_SECRET: ${JWT_SECRET}
+      MONGO_URL: ${MONGO_URL}
     ports:
       - "5000:5000"
     depends_on:

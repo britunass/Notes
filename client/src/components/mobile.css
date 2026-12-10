@@ -47,3 +47,11 @@
   }
   .nl-actions > div:first-child button { flex: 1 1 40%; padding: 10px 8px !important; }
 }
+
+html { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+html.scrolling { scrollbar-color: rgba(128,128,128,.55) transparent; }
+html::-webkit-scrollbar { width: 4px; }
+html::-webkit-scrollbar-button { display: none; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: transparent; border-radius: 4px; }
+html.scrolling::-webkit-scrollbar-thumb { background: rgba(128,128,128,.55); }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './mobile.css';
 import { useNotesLogic } from '../hooks/useNotesLogic';
 import { Notification } from './Notification';
@@ -9,6 +9,7 @@ import { NoteEditor } from './NoteEditor';
 import { NoteActions } from './NoteActions';
 import { NotePresence } from './NotePresence';
 import { ShareDialog } from './ShareDialog';
+import { CommentThread } from './CommentThread';
 
 export function NoteList() {
   const {
@@ -44,6 +45,17 @@ export function NoteList() {
   const onTitle = (v) => { form.setTitle(v); live.sendEdit({ title: v }); live.sendTyping(); };
   const onContent = (v) => { form.setContent(v); live.sendEdit({ content: v }); live.sendTyping();};
   const onTags = (v) => { form.setTags(v); live.sendEdit({ tags: v }); live.sendTyping();};
+
+  useEffect(() => {
+    let t;
+    const onScroll = () => {
+      document.documentElement.classList.add('scrolling');
+      clearTimeout(t);
+      t = setTimeout(() => document.documentElement.classList.remove('scrolling'), 700);
+    };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => { window.removeEventListener('scroll', onScroll); clearTimeout(t); };
+  }, []);
 
   if (isLoading) {
     return (
@@ -179,6 +191,9 @@ export function NoteList() {
                   />
                 )}
               </div>
+              {selectedNote && !isCreatingNew && typeof selectedNote.id === 'number' && (
+                <CommentThread noteId={selectedNote.id} isOwner={isOwner} />
+              )}
             </div>
           ) : (
             <div style={{ color: '#aaa', textAlign: 'center', marginTop: '60px', fontSize: '14px' }}>

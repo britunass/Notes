@@ -11,6 +11,8 @@ const http = require('http');
 const initSocket = require('./socket');
 const server = http.createServer(app);
 const { sequelize } = require('./models');
+const connectMongo = require('./db/mongo');
+
 
 app.use(cors());
 app.use(express.json());
@@ -39,3 +41,5 @@ app.use((err, req, res, next) => {
 
 app.set('io', initSocket(server));
 server.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));
+
+connectMongo().catch((err) => console.error('Ошибка подключения к MongoDB:', err.message));

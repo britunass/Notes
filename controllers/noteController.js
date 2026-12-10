@@ -1,5 +1,6 @@
 const { Note, NoteShare, User } = require('../models');
 const { getNoteAccess } = require('../utils/access');
+const Comment = require('../mongoModels/comment');
 
 exports.getAllNotes = async (req, res, next) => {
   try {
@@ -123,6 +124,7 @@ exports.deleteNote = async (req, res, next) => {
 
     const id = note.id;
     await note.destroy();
+    Comment.deleteMany({ noteId: id }).catch(e => console.error('Комментарии не удалены:', e.message));
     req.app.get('io').to(`note:${id}`).emit('note:deleted', { noteId: id, by: req.user.email });
 
     res.json({ message: 'Заметка успешно удалена'});
