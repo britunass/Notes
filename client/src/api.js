@@ -1,6 +1,14 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+const rawApiUrl = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL.replace(/\/+$/, '')
+  : '';
+
+const baseURL = rawApiUrl
+  ? (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`)
+  : '/api';
+
+const api = axios.create({ baseURL });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
@@ -34,4 +42,4 @@ export const shareNote = (id, data) => api.post(`/notes/${id}/share`, data);
 export const unshareNote = (id, userId) => api.delete(`/notes/${id}/share/${userId}`);
 export const leaveNote = (id) => api.delete(`/notes/${id}/leave`);
 
-export default api; 
+export default api;
